@@ -1,9 +1,13 @@
 import express, { Application, Request, Response } from 'express';
 import { errorHandler } from './middleware/error.middleware';
+import authRoutes from './modules/auth/auth.route';
 
 const app: Application = express();
 
 app.use(express.json());
+
+// Routes
+app.use('/api/v1/auth', authRoutes);
 
 // Health check
 app.get('/health', (_req: Request, res: Response) => {
