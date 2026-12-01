@@ -1,6 +1,7 @@
 import express, { Application, Request, Response } from 'express';
 import { errorHandler } from './middleware/error.middleware';
 import authRoutes from './modules/auth/auth.route';
+import bookingRoutes from './modules/booking/booking.route';
 import eventRoutes from './modules/event/event.route';
 
 const app: Application = express();
@@ -10,6 +11,7 @@ app.use(express.json());
 // Routes
 app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/events', eventRoutes);
+app.use('/api/v1/bookings', bookingRoutes);
 
 // Health check
 app.get('/health', (_req: Request, res: Response) => {
